@@ -51,7 +51,6 @@ export default function ChatPortfolio() {
 
   return (
     <main className="mx-auto flex h-dvh max-w-3xl flex-col overflow-hidden px-5 py-8">
-      {/* Top bar - only visible once a topic has been opened */}
       {active && (
         <div className="flex shrink-0 items-center justify-between">
           <button
@@ -71,7 +70,6 @@ export default function ChatPortfolio() {
       )}
 
       {!active ? (
-        /* ---------- LANDING ---------- */
         <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto text-center">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gray-900 font-display text-sm font-bold text-white">
             {profile.initials}
@@ -106,7 +104,6 @@ export default function ChatPortfolio() {
           </div>
         </div>
       ) : (
-        /* ---------- DETAIL ---------- */
         <div
           key={active.id ?? "home"}
           className="mt-6 min-h-0 flex-1 overflow-y-auto pr-2 animate-fade-in overflow-auto h-32 
@@ -209,7 +206,6 @@ export default function ChatPortfolio() {
         </div>
       )}
 
-      {/* Quick topic buttons - shown once a topic view is open */}
       {active && (
         <div className="mt-4 shrink-0 border-t border-gray-100 pt-4">
           <div className="flex flex-wrap justify-center gap-2">

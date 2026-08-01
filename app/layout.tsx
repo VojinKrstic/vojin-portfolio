@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google";
+// @ts-ignore
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -21,9 +22,8 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Vojin Krstic - Software Engineer",
-  description:
-    "Vojin Krstic, Software Engineer in Belgrade. Next.js, React, Node.js. Experience, projects, and an ask-me-anything terminal.",
+  title: "Vojin Krstic Portfolio",
+  description: "Vojin Krstic, Software Engineer.",
 };
 
 export default function RootLayout({

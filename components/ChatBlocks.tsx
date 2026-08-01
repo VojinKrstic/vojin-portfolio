@@ -1,13 +1,5 @@
 "use client";
-import {
-  ExternalLink,
-  File,
-  GitBranch,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { ExternalLink, File, Linkedin, Mail } from "lucide-react";
 import {
   ChatBlockType,
   contactClosing,
