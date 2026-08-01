@@ -1,61 +1,58 @@
-# Vojin Krstic - Portfolio (Next.js)
+# Vojin Krstić Portfolio
 
-A button-driven, light-themed portfolio built with Next.js 14 (App Router), TypeScript, Tailwind
-CSS, and lucide-react icons. No chat, no input field - every section is reached by tapping a
-topic button.
+A clean, button-driven personal portfolio built with Next.js 14, TypeScript, Tailwind CSS, and Lucide icons.
+The app is fully client-rendered for the interactive topic navigation experience, with content sourced from a single data file.
 
-## Run it locally
+## Features
+
+- Landing page with topic cards for easy navigation
+- Detail pages with dedicated content blocks for About, Skills, Work, Contact, and more
+- Project carousel-style cards with manual next/previous controls
+- Responsive layout with polished button, card, and scroll behavior
+- Downloadable resume button using the public PDF asset
+
+## Local development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Open `http://localhost:3000` in your browser.
 
-## Deploy
+## Production build
 
-Push this folder to a GitHub repo and import it on [Vercel](https://vercel.com/new) (zero config -
-it's a standard Next.js app), or run `npm run build && npm run start` on any Node host.
-
-## Before you publish - 3 things to fill in
-
-All content lives in one place: **`lib/data.ts`**.
-
-1. **LinkedIn URL** - `profile.linkedin` is currently `"#"`. Replace it with your real profile link.
-2. **Project links** - `projects[].link` for "RA Global" and "OS Zivomir Savkovic" are placeholders
-   (`"#"`). Add the live URLs once you have them, or remove the `link` field to hide the button.
-3. Everything else (skills, experience, projects, fun facts, contact copy) already reflects your
-   CV - edit freely in `lib/data.ts` as your experience changes.
-
-## Structure
-
-```
-app/
-  layout.tsx        fonts + metadata
-  page.tsx           renders the portfolio
-  globals.css        light theme base styles
-components/
-  ChatPortfolio.tsx  landing view + detail view + topic buttons (client component)
-  ChatBlocks.tsx      per-topic content: skill pills, project carousel, fun-fact grid, contact cards
-  Footer.tsx
-lib/
-  data.ts             all CV content - the single source of truth
+```bash
+npm run build
+npm run start
 ```
 
-The page has two states, both driven by `components/ChatPortfolio.tsx`:
+## Project structure
 
-- **Landing** - monogram, "Hey, I'm Vojin", the role as a big headline, an avatar, and a row of
-  topic buttons (About, Skills, Experience, Work, Education, Beyond Code, Contact).
-- **Detail** - opened by tapping a topic button. "About" gets a profile-style header (name,
-  location, intro, tag pills) followed by the full bio. Every other topic gets a section title
-  plus its own layout from `ChatBlocks.tsx`:
-  - **Skills** - tag categories as dark rounded pills
-  - **Work** - a small carousel of gradient project cards plus a bullet summary
-  - **Experience / Education** - a simple timeline / list
-  - **Beyond Code** - a 2-column grid of fun facts
-  - **Contact** - icon cards for email, phone, LinkedIn, and location
+- `app/`
+  - `layout.tsx` — global metadata and font setup
+  - `page.tsx` — renders the main portfolio component
+  - `globals.css` — base styles and Tailwind directives
+- `components/`
+  - `ChatPortfolio.tsx` — main interactive portfolio shell and navigation
+  - `ChatBlocks.tsx` — content blocks for skills, projects, contact, and fun sections
+- `lib/data.ts` — portfolio content, profile details, projects, experience, and metadata
+- `public/` — static assets including the downloadable CV PDF
 
-A "Home" button (top-left) returns to the landing view, and the topic row stays available at the
-bottom of the detail view (collapsible via "Hide/show quick topics") so you can jump straight to
-another section. Everything is static content - no API, no backend, no cost.
+## Notes
+
+- Content is driven by `lib/data.ts`, making it easy to update copy and project details.
+- The portfolio is lightweight and statically rendered, with client-side navigation for the active topic panel.
+- No backend or external API is required.
+
+## Deployment
+
+Deploy anywhere that supports Next.js apps. Recommended options:
+
+- Vercel: connect the repo and deploy with zero configuration
+- Any Node host: run `npm run build && npm run start`
+
+## Contribution
+
+This repo is designed as a personal portfolio, so changes are mostly focused on content updates and styling improvements.
+If you're editing this project, keep the content data in `lib/data.ts` and the UI behavior in `components/`.
