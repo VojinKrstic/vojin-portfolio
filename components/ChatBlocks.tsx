@@ -1,5 +1,6 @@
 "use client";
-import { ExternalLink, File, Linkedin, Mail } from "lucide-react";
+import { useState } from "react";
+import { Briefcase, Check, Copy, ExternalLink, File, Linkedin, Mail } from "lucide-react";
 import {
   ChatBlockType,
   contactClosing,
@@ -20,6 +21,7 @@ const skillGroupEmoji: Record<string, string> = {
   "Back-end": "⚙️",
   "APIs & Data": "🔗",
   Databases: "🗄️",
+  "Data Fetching & Validation": "📡",
   Testing: "🧪",
   "Tools & Platforms": "🛠️",
   "AI-Assisted Development": "🤖",
@@ -131,7 +133,7 @@ function ProjectsBlock() {
                 rel="noopener noreferrer"
                 className="mt-2.5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-blue-600 transition-colors hover:text-blue-800"
               >
-                View live project
+                {project.linkLabel ?? "View live project"}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
@@ -166,12 +168,43 @@ function FunBlock() {
             {fact.text}
           </div>
         ))}
-      </div>
 
-      <p className="mt-6 text-[14.5px] leading-relaxed text-gray-700">
-        {funSummary}
-      </p>
+        <div className="rounded-xl border border-gray-200 p-4 text-[13.5px] leading-relaxed text-gray-700">
+          <span className="mr-1.5">💡</span>
+
+          {funSummary}
+        </div>
+      </div>
     </div>
+  );
+}
+
+function CopyEmailButton() {
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copyEmail}
+      className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3.5 py-1.5 text-[12.5px] text-gray-600 transition-colors hover:border-gray-900 hover:text-gray-900"
+    >
+      {copied ? (
+        <Check className="h-3.5 w-3.5 text-green-600" />
+      ) : (
+        <Copy className="h-3.5 w-3.5" />
+      )}
+      {copied ? "Email copied" : "Copy email address"}
+    </button>
   );
 }
 
@@ -257,7 +290,30 @@ function ContactBlock() {
             <div className="text-[12.5px] text-gray-500">{profile.resume}</div>
           </div>
         </a>
+
+        <a
+          href={profile.studio}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 rounded-xl border border-gray-200 p-4 transition-colors hover:border-gray-900 sm:col-span-2"
+        >
+          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+            <Briefcase className="h-5 w-5" />
+          </span>
+
+          <div>
+            <div className="text-[13.5px] font-semibold text-gray-900">
+              Freelance projects
+            </div>
+
+            <div className="text-[12.5px] text-gray-500">
+              Need a website or web app? Reach me through Web Majstori
+            </div>
+          </div>
+        </a>
       </div>
+
+      <CopyEmailButton />
 
       <p className="mt-6 text-[14.5px] leading-relaxed text-gray-700">
         {contactClosing}

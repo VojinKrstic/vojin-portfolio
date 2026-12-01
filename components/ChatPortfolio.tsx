@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChatCategory,
   aboutParagraphs,
   education,
+  languages,
   chatCategories,
   profile,
 } from "@/lib/data";
@@ -16,11 +17,25 @@ function Avatar({ emoji, size = "lg" }: { emoji: string; size?: "lg" | "sm" }) {
 
   return (
     <div
-      className={`flex ${dimensions} flex-shrink-0 items-center justify-center rounded-3xl bg-blue-50`}
+      className={`flex ${dimensions} flex-shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-blue-50`}
     >
-      <span>{emoji}</span>
+      {profile.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={profile.photo}
+          alt={profile.name}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <span>{emoji}</span>
+      )}
     </div>
   );
+}
+
+function getSectionFromUrl(): ChatCategory | null {
+  const id = new URLSearchParams(window.location.search).get("section");
+  return chatCategories.find((category) => category.id === id) ?? null;
 }
 
 function HomeIcon() {
@@ -45,8 +60,29 @@ function HomeIcon() {
 export default function ChatPortfolio() {
   const [active, setActive] = useState<ChatCategory | null>(null);
 
+  // Keep the open section in the URL (?section=projects), so links can point
+  // straight to a section and the browser Back button works.
+  useEffect(() => {
+    setActive(getSectionFromUrl());
+
+    function onPopState() {
+      setActive(getSectionFromUrl());
+    }
+
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  function openSection(category: ChatCategory | null) {
+    if (category?.id === active?.id) return;
+
+    const url = category ? `?section=${category.id}` : window.location.pathname;
+    window.history.pushState(null, "", url);
+    setActive(category);
+  }
+
   function goHome() {
-    setActive(null);
+    openSection(null);
   }
 
   return (
@@ -91,7 +127,7 @@ export default function ChatPortfolio() {
             {chatCategories.map((category) => (
               <button
                 key={category.id}
-                onClick={() => setActive(category)}
+                onClick={() => openSection(category)}
                 className="flex w-28 flex-col items-center gap-1.5 rounded-xl border border-gray-200 py-4 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
               >
                 <span className="text-xl">{category.emoji}</span>
@@ -106,7 +142,7 @@ export default function ChatPortfolio() {
       ) : (
         <div
           key={active.id ?? "home"}
-          className="mt-6 min-h-0 flex-1 overflow-y-auto pr-2 animate-fade-in overflow-auto h-32 
+          className="mt-6 min-h-0 flex-1 overflow-y-auto pr-2 animate-fade-in
                         [&::-webkit-scrollbar]:w-1
                         [&::-webkit-scrollbar-track]:bg-slate-100
                         [&::-webkit-scrollbar-thumb]:bg-slate-300
@@ -125,7 +161,7 @@ export default function ChatPortfolio() {
                   </h2>
 
                   <div className="mt-0.5 text-[14px] text-gray-500">
-                    {profile.resume}
+                    {profile.title} · {profile.location}
                   </div>
 
                   <p className="mt-4 text-[15px] leading-relaxed text-gray-700">
@@ -174,6 +210,18 @@ export default function ChatPortfolio() {
                     <div className="mt-1.5 text-xs text-gray-400">
                       {education.years}
                     </div>
+
+                    <div className="mt-4 text-[15px] font-semibold text-gray-900">
+                      {education.highSchool.degree}
+                    </div>
+
+                    <div className="mt-1.5 text-[13.5px] leading-relaxed text-gray-600">
+                      {education.highSchool.school}
+                    </div>
+
+                    <div className="mt-1.5 text-xs text-gray-400">
+                      {education.highSchool.years}
+                    </div>
                   </div>
 
                   <div className="mt-6">
@@ -187,7 +235,44 @@ export default function ChatPortfolio() {
 
                     <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13.5px] text-gray-600 marker:text-gray-300">
                       {education.certificates.map((c) => (
-                        <li key={c}>{c}</li>
+                        <li key={c.name}>
+                          {c.name}
+                          {c.link && (
+                            <>
+                              {" - "}
+                              <a
+                                href={c.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-blue-600 transition-colors hover:text-blue-800"
+                              >
+                                Certificate of completion
+                              </a>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6">
+                    <div className="flex items-center gap-2">
+                      <span>🌍</span>
+
+                      <h4 className="text-[14px] font-semibold text-gray-800">
+                        Languages
+                      </h4>
+                    </div>
+
+                    <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13.5px] text-gray-600 marker:text-gray-300">
+                      {languages.map((language) => (
+                        <li key={language.name}>
+                          <span className="font-medium text-gray-800">
+                            {language.name}
+                          </span>
+                          {" - "}
+                          {language.level}
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -212,7 +297,7 @@ export default function ChatPortfolio() {
             {chatCategories.map((category) => (
               <button
                 key={category.id}
-                onClick={() => setActive(category)}
+                onClick={() => openSection(category)}
                 className={`flex items-center gap-1.5 rounded-full border px-4 py-2 font-medium text-sm transition-all duration-200 hover:shadow-md  ${
                   active.id === category.id
                     ? "scale-105 border-gray-300 bg-white text-gray-900 shadow-sm"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google";
-// @ts-ignore
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -22,8 +22,19 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Vojin Krstic Portfolio",
-  description: "Vojin Krstic, Software Engineer.",
+  title: "Vojin Krstić - Frontend / Full-Stack Developer",
+  description:
+    "Portfolio of Vojin Krstić, a frontend / full-stack developer from Belgrade with 4 years of experience in React, Next.js, TypeScript and Node.js, and co-founder of Web Majstori.",
+  authors: [{ name: "Vojin Krstić", url: "https://github.com/VojinKrstic" }],
+  openGraph: {
+    title: "Vojin Krstić - Frontend / Full-Stack Developer",
+    description:
+      "React, Next.js, TypeScript and Node.js developer from Belgrade. Co-founder of Web Majstori.",
+    url: "https://vojin-portfolio.vercel.app",
+    siteName: "Vojin Krstić",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -36,7 +47,10 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${mono.variable} ${body.variable}`}
     >
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
